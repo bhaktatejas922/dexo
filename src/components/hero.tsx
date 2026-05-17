@@ -53,7 +53,7 @@ export function Hero() {
         <AnimateIn delay={0.3}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-20 lg:mb-24">
             <a
-              href="#pricing"
+              href="/onboarding"
               className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)]"
             >
               Become a member

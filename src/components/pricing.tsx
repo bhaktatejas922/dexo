@@ -70,7 +70,7 @@ export function Pricing() {
               </div>
 
               <a
-                href="#"
+                href="/onboarding"
                 className="block w-full text-center px-8 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)]"
               >
                 Become a member

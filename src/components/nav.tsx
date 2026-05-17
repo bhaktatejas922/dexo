@@ -56,7 +56,7 @@ export function Nav() {
             Log in
           </a>
           <a
-            href="#pricing"
+            href="/onboarding"
             className="px-5 py-2.5 rounded-full bg-orange-500 text-[13px] font-medium text-white hover:bg-orange-400 transition-colors"
           >
             Become a member
@@ -110,7 +110,7 @@ export function Nav() {
               Log in
             </a>
             <a
-              href="#pricing"
+              href="/onboarding"
               onClick={() => setOpen(false)}
               className="mt-1 text-center px-5 py-3 rounded-full bg-orange-500 text-sm font-medium text-white"
             >

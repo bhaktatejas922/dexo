@@ -23,7 +23,7 @@ export function CTA() {
 
         <AnimateIn delay={0.2}>
           <a
-            href="#pricing"
+            href="/onboarding"
             className="inline-flex items-center gap-2.5 px-10 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_48px_rgba(249,115,22,0.3)]"
           >
             Become a member for $199/year

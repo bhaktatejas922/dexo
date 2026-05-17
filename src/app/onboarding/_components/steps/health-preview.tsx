@@ -36,7 +36,7 @@ export function HealthPreviewStep() {
     >
       <div className="space-y-5">
         <div className="flex justify-center mb-2">
-          <Image src="/svg/health-dashboard.svg" alt="Health dashboard" width={120} height={120} className="opacity-50" unoptimized />
+          <Image src="/svg/health-dashboard.svg" alt="Health dashboard" width={120} height={120} className="opacity-60" unoptimized />
         </div>
         {features.map((f, i) => (
           <motion.div
@@ -44,7 +44,7 @@ export function HealthPreviewStep() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: i * 0.1, ease }}
-            className="flex gap-4 p-5 rounded-xl border border-white/[0.06] bg-white/[0.015]"
+            className="flex gap-4 p-5 rounded-xl border border-zinc-200 bg-zinc-50"
           >
             <div className="shrink-0 mt-0.5">
               <svg className="w-4 h-4 text-orange-500" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,7 +52,7 @@ export function HealthPreviewStep() {
               </svg>
             </div>
             <div>
-              <p className="text-[14px] font-medium text-white">{f.label}</p>
+              <p className="text-[14px] font-medium text-zinc-900">{f.label}</p>
               <p className="text-[12px] text-zinc-500 mt-0.5 leading-relaxed">
                 {f.desc}
               </p>

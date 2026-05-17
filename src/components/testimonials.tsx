@@ -7,7 +7,7 @@ const reviews = [
     quote:
       "I discovered a vitamin D deficiency causing my chronic fatigue. Six months into my protocol, my energy is completely different.",
     initials: "SM",
-    color: "bg-orange-500/20 text-orange-400",
+    color: "bg-orange-100 text-orange-600",
   },
   {
     name: "James R.",
@@ -15,7 +15,7 @@ const reviews = [
     quote:
       "My doctor said everything was 'normal' for years. Dexo showed my testosterone was in the bottom 10%. Now I actually understand what's happening.",
     initials: "JR",
-    color: "bg-amber-500/20 text-amber-400",
+    color: "bg-amber-100 text-amber-600",
   },
   {
     name: "Emily C.",
@@ -23,7 +23,7 @@ const reviews = [
     quote:
       "Family history of heart disease. Knowing my ApoB and inflammatory markers are tracked gives me real peace of mind.",
     initials: "EC",
-    color: "bg-yellow-500/20 text-yellow-400",
+    color: "bg-yellow-100 text-yellow-600",
   },
   {
     name: "Michael T.",
@@ -31,7 +31,7 @@ const reviews = [
     quote:
       "Year two results showed every biomarker I worked on improving actually improved. The data doesn't lie.",
     initials: "MT",
-    color: "bg-orange-600/20 text-orange-400",
+    color: "bg-orange-100 text-orange-600",
   },
   {
     name: "Priya K.",
@@ -39,7 +39,7 @@ const reviews = [
     quote:
       "I spent almost a year thinking something was wrong with me. One test and I finally had answers and a clear plan forward.",
     initials: "PK",
-    color: "bg-red-500/20 text-red-400",
+    color: "bg-red-100 text-red-600",
   },
 ];
 
@@ -47,7 +47,7 @@ export function Testimonials() {
   return (
     <section
       id="reviews"
-      className="py-24 lg:py-32 border-t border-white/[0.04]"
+      className="py-24 lg:py-32 border-t border-zinc-200"
     >
       <div className="mx-auto max-w-7xl px-6">
         <AnimateIn>
@@ -73,7 +73,7 @@ export function Testimonials() {
                 <path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.51.91-5.33-3.87-3.77 5.34-.78z" />
               </svg>
             ))}
-            <span className="ml-2 text-sm text-zinc-400 font-medium">
+            <span className="ml-2 text-sm text-zinc-500 font-medium">
               4.8/5 from 2,400+ members
             </span>
           </div>
@@ -85,8 +85,8 @@ export function Testimonials() {
         >
           {reviews.map((r) => (
             <StaggerItem key={r.name} className="break-inside-avoid">
-              <div className="p-7 rounded-2xl border border-white/[0.06] bg-white/[0.015] hover:border-white/[0.1] transition-all duration-300">
-                <p className="text-[14px] text-zinc-400 leading-relaxed mb-6">
+              <div className="p-7 rounded-2xl border border-zinc-200 bg-zinc-50 hover:border-zinc-300 transition-all duration-300">
+                <p className="text-[14px] text-zinc-500 leading-relaxed mb-6">
                   &ldquo;{r.quote}&rdquo;
                 </p>
                 <div className="flex items-center gap-3">
@@ -96,10 +96,10 @@ export function Testimonials() {
                     {r.initials}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-zinc-200">
+                    <p className="text-sm font-medium text-zinc-700">
                       {r.name}
                     </p>
-                    <p className="text-[11px] text-zinc-600">Age {r.age}</p>
+                    <p className="text-[11px] text-zinc-400">Age {r.age}</p>
                   </div>
                 </div>
               </div>

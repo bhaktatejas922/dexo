@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useOnboarding } from "../onboarding-context";
 import { StepWrapper } from "../step-wrapper";
 import type { HealthGoal } from "@/lib/types";
@@ -47,10 +48,15 @@ export function HealthGoalsStep() {
       canContinue={d.healthGoals.length >= 1}
     >
       <div className="space-y-8 text-left">
+        {/* Decorative SVG */}
+        <div className="flex justify-center -mt-4 mb-2">
+          <Image src="/svg/golden-ratio-spiral.svg" alt="" width={100} height={100} className="opacity-50" unoptimized />
+        </div>
+
         {/* Goals */}
         <div>
           <label className="block text-[11px] text-zinc-500 font-semibold tracking-[0.1em] uppercase mb-3">
-            What matters most? <span className="text-zinc-700">Pick up to 3</span>
+            What matters most? <span className="text-zinc-300">Pick up to 3</span>
           </label>
           <div className="grid grid-cols-2 gap-2.5">
             {goals.map((g) => {
@@ -61,8 +67,8 @@ export function HealthGoalsStep() {
                   onClick={() => toggleGoal(g.id)}
                   className={`text-left px-4 py-3 rounded-xl border text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? "border-orange-500/40 bg-orange-500/[0.06] text-white"
-                      : "border-white/[0.06] bg-white/[0.015] text-zinc-400 hover:border-white/[0.12]"
+                      ? "border-orange-400 bg-orange-50 text-zinc-900"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:border-zinc-300"
                   }`}
                 >
                   {g.label}
@@ -75,7 +81,7 @@ export function HealthGoalsStep() {
         {/* Family history */}
         <div>
           <label className="block text-[11px] text-zinc-500 font-semibold tracking-[0.1em] uppercase mb-3">
-            Family history <span className="text-zinc-700">Optional</span>
+            Family history <span className="text-zinc-300">Optional</span>
           </label>
           <div className="flex flex-wrap gap-2">
             {historyOptions.map((o) => {
@@ -86,8 +92,8 @@ export function HealthGoalsStep() {
                   onClick={() => toggleHistory(o.id)}
                   className={`px-3.5 py-2 rounded-lg border text-[12px] font-medium transition-all duration-200 ${
                     active
-                      ? "border-orange-500/30 bg-orange-500/[0.05] text-orange-400"
-                      : "border-white/[0.06] bg-white/[0.015] text-zinc-500 hover:border-white/[0.12]"
+                      ? "border-orange-300 bg-orange-50 text-orange-600"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:border-zinc-300"
                   }`}
                 >
                   {o.label}
@@ -100,14 +106,14 @@ export function HealthGoalsStep() {
         {/* Notes */}
         <div>
           <label className="block text-[11px] text-zinc-500 font-semibold tracking-[0.1em] uppercase mb-2">
-            Anything else <span className="text-zinc-700">Optional</span>
+            Anything else <span className="text-zinc-300">Optional</span>
           </label>
           <textarea
             value={d.healthNotes}
             onChange={(e) => dispatch({ type: "UPDATE", fields: { healthNotes: e.target.value } })}
             placeholder="Medications, conditions, or concerns..."
             rows={2}
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-zinc-700 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all resize-none"
+            className="w-full px-4 py-3 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 text-[14px] placeholder:text-zinc-400 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all resize-none"
           />
         </div>
       </div>

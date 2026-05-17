@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useOnboarding } from "../onboarding-context";
 import { StepWrapper } from "../step-wrapper";
 import type { DexaData, RegionalData } from "@/lib/types";
@@ -28,7 +29,7 @@ function RegionHighlight({
   region: keyof RegionalData;
   active: boolean;
 }) {
-  const color = active ? "fill-orange-500/30 stroke-orange-500" : "fill-white/[0.02] stroke-white/[0.08]";
+  const color = active ? "fill-orange-500/30 stroke-orange-500" : "fill-zinc-100 stroke-zinc-300";
   const paths: Record<string, string> = {
     leftArm: "M28 42 L22 70 L18 70 L24 42Z",
     rightArm: "M52 42 L58 70 L62 70 L56 42Z",
@@ -59,17 +60,21 @@ export function DexaInputStep() {
         hideContinue
       >
         <div className="space-y-3">
+          {/* Decorative SVG reference */}
+          <div className="flex justify-center mb-4">
+            <Image src="/svg/dexa-regions.svg" alt="DEXA body regions" width={100} height={100} className="opacity-60" unoptimized />
+          </div>
           <button
             onClick={() => {
               setHasScan(true);
               dispatch({ type: "UPDATE", fields: { hasDexaScan: true } });
             }}
-            className="w-full text-left p-5 rounded-xl border border-white/[0.06] bg-white/[0.015] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all"
+            className="w-full text-left p-5 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-zinc-300 hover:bg-zinc-100 transition-all"
           >
-            <p className="text-[15px] font-medium text-zinc-300">
+            <p className="text-[15px] font-medium text-zinc-600">
               Yes, I have one
             </p>
-            <p className="text-[13px] text-zinc-600 mt-0.5">
+            <p className="text-[13px] text-zinc-400 mt-0.5">
               I&apos;ll enter my results manually
             </p>
           </button>
@@ -81,12 +86,12 @@ export function DexaInputStep() {
                 dispatch({ type: "SET_STEP", step: "payment", direction: 1 });
               }
             }}
-            className="w-full text-left p-5 rounded-xl border border-white/[0.06] bg-white/[0.015] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all"
+            className="w-full text-left p-5 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-zinc-300 hover:bg-zinc-100 transition-all"
           >
-            <p className="text-[15px] font-medium text-zinc-300">
+            <p className="text-[15px] font-medium text-zinc-600">
               Not yet
             </p>
-            <p className="text-[13px] text-zinc-600 mt-0.5">
+            <p className="text-[13px] text-zinc-400 mt-0.5">
               We&apos;ll schedule your first scan after signup
             </p>
           </button>
@@ -111,7 +116,7 @@ export function DexaInputStep() {
   }
 
   const inputClass =
-    "w-full px-3 py-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-[14px] text-center placeholder:text-zinc-700 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all";
+    "w-full px-3 py-3 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-900 text-[14px] text-center placeholder:text-zinc-400 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all";
 
   return (
     <StepWrapper
@@ -126,10 +131,10 @@ export function DexaInputStep() {
       }}
     >
       <div className="flex flex-col lg:flex-row gap-8 items-start">
-        {/* Body diagram */}
-        <div className="hidden lg:block shrink-0">
+        {/* Body diagram + DEXA reference */}
+        <div className="hidden lg:flex flex-col items-center gap-3 shrink-0">
           <svg viewBox="0 0 80 120" className="w-24 h-36">
-            <circle cx="40" cy="16" r="10" className="fill-white/[0.02] stroke-white/[0.08]" strokeWidth="1" />
+            <circle cx="40" cy="16" r="10" className="fill-zinc-100 stroke-zinc-300" strokeWidth="1" />
             {regions.map((r) => (
               <RegionHighlight
                 key={r.key}
@@ -142,6 +147,7 @@ export function DexaInputStep() {
               />
             ))}
           </svg>
+          <Image src="/svg/dexa-regions.svg" alt="DEXA regions reference" width={80} height={80} className="opacity-50" unoptimized />
         </div>
 
         <div className="w-full space-y-5">
@@ -152,7 +158,7 @@ export function DexaInputStep() {
             <div className="grid grid-cols-5 gap-2">
               {regions.map((r) => (
                 <div key={r.key}>
-                  <label className="block text-[10px] text-zinc-600 mb-1 text-center">
+                  <label className="block text-[10px] text-zinc-400 mb-1 text-center">
                     {r.label}
                   </label>
                   <input
@@ -171,7 +177,7 @@ export function DexaInputStep() {
                 </div>
               ))}
             </div>
-            <p className="text-right text-[11px] text-zinc-600 mt-1">
+            <p className="text-right text-[11px] text-zinc-400 mt-1">
               Total: {totalLean.toFixed(1)} lbs
             </p>
           </div>
@@ -183,7 +189,7 @@ export function DexaInputStep() {
             <div className="grid grid-cols-5 gap-2">
               {regions.map((r) => (
                 <div key={r.key}>
-                  <label className="block text-[10px] text-zinc-600 mb-1 text-center">
+                  <label className="block text-[10px] text-zinc-400 mb-1 text-center">
                     {r.label}
                   </label>
                   <input
@@ -202,7 +208,7 @@ export function DexaInputStep() {
                 </div>
               ))}
             </div>
-            <p className="text-right text-[11px] text-zinc-600 mt-1">
+            <p className="text-right text-[11px] text-zinc-400 mt-1">
               Total: {totalFat.toFixed(1)} lbs
             </p>
           </div>
@@ -219,7 +225,7 @@ export function DexaInputStep() {
               value={bf || ""}
               placeholder="e.g. 22.4"
               onChange={(e) => setBf(parseFloat(e.target.value) || 0)}
-              className="w-32 px-4 py-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-zinc-700 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all"
+              className="w-32 px-4 py-3 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-900 text-[14px] placeholder:text-zinc-400 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all"
             />
           </div>
         </div>

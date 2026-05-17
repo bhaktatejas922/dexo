@@ -37,26 +37,26 @@ export function LooksmaxxGoalsStep() {
                   onClick={() => dispatch({ type: "UPDATE", fields: { aestheticGoal: g.id } })}
                   className={`text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
                     active
-                      ? "border-orange-500/40 bg-orange-500/[0.06]"
-                      : "border-white/[0.06] bg-white/[0.015] hover:border-white/[0.12]"
+                      ? "border-orange-400 bg-orange-50"
+                      : "border-zinc-200 bg-zinc-50 hover:border-zinc-300"
                   }`}
                 >
-                  <p className={`text-[13px] font-medium ${active ? "text-white" : "text-zinc-400"}`}>{g.label}</p>
-                  <p className="text-[11px] text-zinc-600">{g.desc}</p>
+                  <p className={`text-[13px] font-medium ${active ? "text-zinc-900" : "text-zinc-500"}`}>{g.label}</p>
+                  <p className="text-[11px] text-zinc-400">{g.desc}</p>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Golden ratio method — always visible */}
-        <div className="pt-2 border-t border-white/[0.04]">
+        {/* Golden ratio method */}
+        <div className="pt-2 border-t border-zinc-200">
           <p className="text-[11px] text-orange-500 font-semibold tracking-[0.1em] uppercase mb-4">
             The golden ratio method
           </p>
 
           {/* Phi ratio illustration */}
-          <div className="mb-5 rounded-2xl border border-white/[0.06] bg-white/[0.015] p-5 flex gap-5 items-center">
+          <div className="mb-5 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 flex gap-5 items-center">
             <Image
               src="/svg/golden-ratio-body.svg"
               alt="Golden ratio body proportions"
@@ -66,27 +66,27 @@ export function LooksmaxxGoalsStep() {
               unoptimized
             />
             <div>
-              <p className="text-[13px] text-zinc-300 font-medium mb-1">
-                Phi (φ = 1.618) defines ideal proportions
+              <p className="text-[13px] text-zinc-600 font-medium mb-1">
+                Phi (&#966; = 1.618) defines ideal proportions
               </p>
               <p className="text-[12px] text-zinc-500 leading-relaxed">
                 Shoulder-to-waist, upper-to-lower body mass. We map your DEXA scan data against these ratios.
               </p>
               <div className="flex gap-4 mt-3">
                 <div className="text-center">
-                  <p className="font-display text-lg font-bold text-orange-400">1.618</p>
-                  <p className="text-[10px] text-zinc-600">shoulder : waist</p>
+                  <p className="font-display text-lg font-bold text-orange-600">1.618</p>
+                  <p className="text-[10px] text-zinc-400">shoulder : waist</p>
                 </div>
-                <div className="w-px bg-white/[0.06]" />
+                <div className="w-px bg-zinc-200" />
                 <div className="text-center">
-                  <p className="font-display text-lg font-bold text-orange-400">φ</p>
-                  <p className="text-[10px] text-zinc-600">upper : lower</p>
+                  <p className="font-display text-lg font-bold text-orange-600">&#966;</p>
+                  <p className="text-[10px] text-zinc-400">upper : lower</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* How it works — compact */}
+          {/* How it works */}
           <div className="space-y-3">
             {[
               { n: "1", title: "DEXA reveals your blueprint", desc: "Exact lean mass and fat mass across 5 body regions." },
@@ -94,12 +94,12 @@ export function LooksmaxxGoalsStep() {
               { n: "3", title: "Fat loss is systemic", desc: "We model how proportions improve as overall body fat decreases to your target." },
             ].map((s) => (
               <div key={s.n} className="flex gap-3 items-start">
-                <span className="shrink-0 w-5 h-5 rounded-full bg-orange-500/10 text-orange-400 text-[10px] font-bold flex items-center justify-center mt-0.5">
+                <span className="shrink-0 w-5 h-5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold flex items-center justify-center mt-0.5">
                   {s.n}
                 </span>
                 <div>
-                  <p className="text-[12px] text-zinc-300 font-medium">{s.title}</p>
-                  <p className="text-[11px] text-zinc-600">{s.desc}</p>
+                  <p className="text-[12px] text-zinc-600 font-medium">{s.title}</p>
+                  <p className="text-[11px] text-zinc-400">{s.desc}</p>
                 </div>
               </div>
             ))}

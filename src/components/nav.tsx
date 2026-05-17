@@ -24,7 +24,7 @@ export function Nav() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#08080a]/80 backdrop-blur-2xl border-b border-white/[0.06]"
+          ? "bg-white/80 backdrop-blur-2xl border-b border-zinc-200"
           : "bg-transparent"
       }`}
     >
@@ -41,7 +41,7 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-[13px] text-zinc-400 hover:text-white transition-colors duration-200"
+              className="text-[13px] text-zinc-500 hover:text-zinc-900 transition-colors duration-200"
             >
               {l.label}
             </a>
@@ -51,7 +51,7 @@ export function Nav() {
         <div className="hidden lg:flex items-center gap-5">
           <a
             href="#"
-            className="text-[13px] text-zinc-400 hover:text-white transition-colors"
+            className="text-[13px] text-zinc-500 hover:text-zinc-900 transition-colors"
           >
             Log in
           </a>
@@ -65,7 +65,7 @@ export function Nav() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden p-2 -mr-2 text-zinc-400 hover:text-white transition-colors"
+          className="lg:hidden p-2 -mr-2 text-zinc-500 hover:text-zinc-900 transition-colors"
           aria-label="Toggle menu"
         >
           <svg
@@ -93,20 +93,20 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-[#08080a]/95 backdrop-blur-2xl border-t border-white/[0.06]">
+        <div className="lg:hidden bg-white/95 backdrop-blur-2xl border-t border-zinc-200">
           <div className="px-6 py-8 flex flex-col gap-5">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="text-[15px] text-zinc-300 hover:text-white transition-colors"
+                className="text-[15px] text-zinc-600 hover:text-zinc-900 transition-colors"
               >
                 {l.label}
               </a>
             ))}
-            <hr className="border-white/[0.06] my-1" />
-            <a href="#" className="text-[15px] text-zinc-500">
+            <hr className="border-zinc-200 my-1" />
+            <a href="#" className="text-[15px] text-zinc-400">
               Log in
             </a>
             <a

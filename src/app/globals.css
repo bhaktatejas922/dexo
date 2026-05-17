@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #08080a;
-  --color-foreground: #fafafa;
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
   --font-display: var(--font-geist-pixel-line);
   --font-body: var(--font-dm-sans);
 }
@@ -12,14 +12,14 @@ html {
 }
 
 body {
-  background: #08080a;
-  color: #fafafa;
+  background: #ffffff;
+  color: #0a0a0a;
   font-family: var(--font-body), system-ui, sans-serif;
 }
 
 ::selection {
   background: rgba(249, 115, 22, 0.3);
-  color: #fafafa;
+  color: #0a0a0a;
 }
 
 ::-webkit-scrollbar {
@@ -31,7 +31,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #e4e4e7;
   border-radius: 3px;
 }
 

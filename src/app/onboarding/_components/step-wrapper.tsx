@@ -25,12 +25,12 @@ function PathBackground() {
     >
       <defs>
         <linearGradient id="trailFade" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%" stopColor="white" stopOpacity="0.025" />
-          <stop offset="50%" stopColor="white" stopOpacity="0.015" />
-          <stop offset="100%" stopColor="white" stopOpacity="0" />
+          <stop offset="0%" stopColor="black" stopOpacity="0.025" />
+          <stop offset="50%" stopColor="black" stopOpacity="0.015" />
+          <stop offset="100%" stopColor="black" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {/* Converging path edges — subtle perspective road */}
+      {/* Converging path edges */}
       <path
         d="M360,0 Q385,400 400,1200"
         stroke="url(#trailFade)"
@@ -46,7 +46,7 @@ function PathBackground() {
       {/* Center dashes */}
       <path
         d="M400,0 L400,1200"
-        stroke="rgba(249,115,22,0.03)"
+        stroke="rgba(249,115,22,0.06)"
         strokeWidth="0.5"
         fill="none"
         strokeDasharray="6 28"
@@ -56,7 +56,7 @@ function PathBackground() {
         cx="400"
         cy="0"
         r="200"
-        fill="rgba(249,115,22,0.015)"
+        fill="rgba(249,115,22,0.03)"
       />
     </svg>
   );
@@ -103,7 +103,7 @@ export function StepWrapper({
           {title}
         </h1>
         {subtitle && (
-          <p className="text-zinc-500 text-[15px] leading-relaxed mb-10">
+          <p className="text-zinc-400 text-[15px] leading-relaxed mb-10">
             {subtitle}
           </p>
         )}
@@ -115,7 +115,7 @@ export function StepWrapper({
           <button
             onClick={goNext}
             disabled={!canContinue}
-            className="mt-10 w-full px-10 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)] disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:hover:bg-orange-500"
+            className="mt-10 w-full px-10 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.15)] disabled:opacity-20 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:hover:bg-orange-500"
           >
             {continueLabel}
           </button>
@@ -124,7 +124,7 @@ export function StepWrapper({
         {!hideBack && hasPrev && (
           <button
             onClick={goBack}
-            className="mt-4 text-[13px] text-zinc-600 hover:text-zinc-400 transition-colors"
+            className="mt-4 text-[13px] text-zinc-400 hover:text-zinc-600 transition-colors"
           >
             Go back
           </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { useOnboarding } from "../onboarding-context";
 import { StepWrapper } from "../step-wrapper";
@@ -57,14 +58,14 @@ function Bar({
   return (
     <div className="space-y-1.5">
       <div className="flex justify-between text-[11px]">
-        <span className="text-zinc-400">{label}</span>
-        <span className="text-zinc-600">
+        <span className="text-zinc-500">{label}</span>
+        <span className="text-zinc-400">
           {current.toFixed(1)} → {target.toFixed(1)} lbs
         </span>
       </div>
-      <div className="relative h-3 rounded-full bg-white/[0.04] overflow-hidden">
+      <div className="relative h-3 rounded-full bg-zinc-100 overflow-hidden">
         <motion.div
-          className="absolute inset-y-0 left-0 rounded-full bg-zinc-700"
+          className="absolute inset-y-0 left-0 rounded-full bg-zinc-300"
           initial={{ width: 0 }}
           animate={{ width: `${currentPct}%` }}
           transition={{ duration: 0.8, delay, ease }}
@@ -115,12 +116,12 @@ export function ProjectionStep() {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-          className="w-8 h-8 rounded-full border-2 border-white/[0.08] border-t-orange-500 mb-6"
+          className="w-8 h-8 rounded-full border-2 border-zinc-200 border-t-orange-500 mb-6"
         />
         <p className="font-display text-lg font-semibold">
           Building your roadmap...
         </p>
-        <p className="text-[13px] text-zinc-600 mt-1">
+        <p className="text-[13px] text-zinc-400 mt-1">
           Mapping your body composition to phi
         </p>
       </div>
@@ -159,15 +160,20 @@ export function ProjectionStep() {
       continueLabel="Continue to payment"
     >
       <div className="space-y-8 text-left">
+        {/* Decorative SVG */}
+        <div className="flex justify-center -mt-2 mb-2">
+          <Image src="/svg/muscle-projection.svg" alt="" width={120} height={120} className="opacity-60" unoptimized />
+        </div>
+
         {/* Summary cards */}
         <div className="grid grid-cols-2 gap-3">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.3, ease }}
-            className="p-5 rounded-xl border border-orange-500/20 bg-orange-500/[0.04] text-center"
+            className="p-5 rounded-xl border border-orange-200 bg-orange-50 text-center"
           >
-            <p className="font-display text-2xl font-bold text-orange-400">
+            <p className="font-display text-2xl font-bold text-orange-600">
               +<CountUp value={projection.muscleGain.total} />
             </p>
             <p className="text-[11px] text-zinc-500 mt-1">lbs lean mass</p>
@@ -176,9 +182,9 @@ export function ProjectionStep() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.4, ease }}
-            className="p-5 rounded-xl border border-white/[0.06] bg-white/[0.015] text-center"
+            className="p-5 rounded-xl border border-zinc-200 bg-zinc-50 text-center"
           >
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-2xl font-bold text-zinc-900">
               -<CountUp value={projection.fatLoss.total} />
             </p>
             <p className="text-[11px] text-zinc-500 mt-1">lbs fat</p>
@@ -190,26 +196,26 @@ export function ProjectionStep() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5, ease }}
-          className="flex items-center justify-between p-4 rounded-xl border border-white/[0.06] bg-white/[0.015]"
+          className="flex items-center justify-between p-4 rounded-xl border border-zinc-200 bg-zinc-50"
         >
           <div className="text-center">
-            <p className="text-[11px] text-zinc-600 mb-0.5">Current ratio</p>
-            <p className="font-display text-lg font-bold text-zinc-400">
+            <p className="text-[11px] text-zinc-400 mb-0.5">Current ratio</p>
+            <p className="font-display text-lg font-bold text-zinc-500">
               {projection.current.upperToLowerRatio}
             </p>
           </div>
-          <svg className="w-5 h-5 text-zinc-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-5 h-5 text-zinc-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 10h12M12 6l4 4-4 4" />
           </svg>
           <div className="text-center">
-            <p className="text-[11px] text-zinc-600 mb-0.5">Target ratio</p>
-            <p className="font-display text-lg font-bold text-orange-400">
+            <p className="text-[11px] text-zinc-400 mb-0.5">Target ratio</p>
+            <p className="font-display text-lg font-bold text-orange-600">
               {projection.target.upperToLowerRatio}
             </p>
           </div>
           <div className="text-center">
-            <p className="text-[11px] text-zinc-600 mb-0.5">Golden ratio</p>
-            <p className="font-display text-lg font-bold text-amber-500">
+            <p className="text-[11px] text-zinc-400 mb-0.5">Golden ratio</p>
+            <p className="font-display text-lg font-bold text-amber-600">
               1.618
             </p>
           </div>
@@ -236,9 +242,9 @@ export function ProjectionStep() {
               />
             ))}
           </div>
-          <div className="flex items-center gap-4 mt-3 text-[10px] text-zinc-600">
+          <div className="flex items-center gap-4 mt-3 text-[10px] text-zinc-400">
             <span className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-2 rounded-sm bg-zinc-700" />
+              <span className="inline-block w-3 h-2 rounded-sm bg-zinc-300" />
               Current
             </span>
             <span className="flex items-center gap-1.5">
@@ -253,13 +259,13 @@ export function ProjectionStep() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 1.1, ease }}
-          className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.015] text-center"
+          className="p-4 rounded-xl border border-zinc-200 bg-zinc-50 text-center"
         >
           <p className="text-[12px] text-zinc-500">Estimated timeline</p>
           <p className="font-display text-xl font-bold mt-1">
             ~{projection.timeline.estimatedWeeks} weeks
           </p>
-          <p className="text-[11px] text-zinc-600 mt-0.5">
+          <p className="text-[11px] text-zinc-400 mt-0.5">
             {projection.target.bodyFatPct}% body fat target &middot;{" "}
             {projection.target.totalWeight} lbs total
           </p>

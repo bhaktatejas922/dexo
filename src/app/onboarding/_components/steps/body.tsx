@@ -6,7 +6,7 @@ import { StepWrapper } from "../step-wrapper";
 import type { ActivityLevel } from "@/lib/types";
 
 const inputClass =
-  "w-full px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[15px] placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all";
+  "w-full px-4 py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 text-[15px] placeholder:text-zinc-400 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all";
 
 const levels: { id: ActivityLevel; label: string; desc: string }[] = [
   { id: "sedentary", label: "Sedentary", desc: "Little to no exercise" },
@@ -51,7 +51,7 @@ export function BodyStep() {
                 onChange={(e) => sync(+e.target.value || 0, inches, weight)}
                 className={inputClass}
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600 text-sm">ft</span>
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">ft</span>
             </div>
             <div className="relative">
               <input
@@ -59,7 +59,7 @@ export function BodyStep() {
                 onChange={(e) => sync(feet, +e.target.value || 0, weight)}
                 className={inputClass}
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600 text-sm">in</span>
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">in</span>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@ export function BodyStep() {
               onChange={(e) => sync(feet, inches, +e.target.value || 0)}
               className={inputClass}
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600 text-sm">lbs</span>
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">lbs</span>
           </div>
         </div>
 
@@ -91,12 +91,12 @@ export function BodyStep() {
                   onClick={() => dispatch({ type: "UPDATE", fields: { activityLevel: l.id } })}
                   className={`text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
                     active
-                      ? "border-orange-500/40 bg-orange-500/[0.06]"
-                      : "border-white/[0.06] bg-white/[0.015] hover:border-white/[0.12]"
+                      ? "border-orange-400 bg-orange-50"
+                      : "border-zinc-200 bg-zinc-50 hover:border-zinc-300"
                   }`}
                 >
-                  <p className={`text-[13px] font-medium ${active ? "text-white" : "text-zinc-400"}`}>{l.label}</p>
-                  <p className="text-[11px] text-zinc-600">{l.desc}</p>
+                  <p className={`text-[13px] font-medium ${active ? "text-zinc-900" : "text-zinc-500"}`}>{l.label}</p>
+                  <p className="text-[11px] text-zinc-400">{l.desc}</p>
                 </button>
               );
             })}

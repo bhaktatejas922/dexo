@@ -14,7 +14,7 @@ export function ProgressBar() {
     : 0;
 
   return (
-    <div className="fixed top-14 inset-x-0 z-40 h-[2px] bg-white/[0.04]">
+    <div className="fixed top-14 inset-x-0 z-40 h-[2px] bg-zinc-200">
       <motion.div
         className="h-full bg-orange-500"
         initial={{ width: 0 }}

@@ -11,7 +11,7 @@ const features = [
         <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z" />
       </svg>
     ),
-    accent: "from-orange-500/10 to-transparent",
+    accent: "from-orange-100/50 to-transparent",
   },
   {
     title: "All your health data, in one place",
@@ -25,7 +25,7 @@ const features = [
         <rect x="14" y="14" width="7" height="7" rx="1" />
       </svg>
     ),
-    accent: "from-amber-500/10 to-transparent",
+    accent: "from-amber-100/50 to-transparent",
   },
   {
     title: "Get a personalized health protocol",
@@ -37,7 +37,7 @@ const features = [
         <circle cx="12" cy="12" r="9" />
       </svg>
     ),
-    accent: "from-orange-600/10 to-transparent",
+    accent: "from-orange-100/50 to-transparent",
   },
   {
     title: "Message your care team 24/7",
@@ -48,7 +48,7 @@ const features = [
         <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
       </svg>
     ),
-    accent: "from-yellow-500/10 to-transparent",
+    accent: "from-yellow-100/50 to-transparent",
   },
 ];
 
@@ -56,9 +56,9 @@ export function Features() {
   return (
     <section
       id="features"
-      className="relative py-24 lg:py-32 border-t border-white/[0.04]"
+      className="relative py-24 lg:py-32 border-t border-zinc-200"
     >
-      <div className="gradient-orb w-[500px] h-[500px] bg-orange-500/[0.04] top-0 left-1/2 -translate-x-1/2" />
+      <div className="gradient-orb w-[500px] h-[500px] bg-orange-100/30 top-0 left-1/2 -translate-x-1/2" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <AnimateIn>
@@ -80,12 +80,12 @@ export function Features() {
         >
           {features.map((f) => (
             <StaggerItem key={f.title}>
-              <div className="group relative h-full p-8 lg:p-10 rounded-2xl border border-white/[0.06] bg-white/[0.015] hover:border-white/[0.1] transition-all duration-300 overflow-hidden">
+              <div className="group relative h-full p-8 lg:p-10 rounded-2xl border border-zinc-200 bg-zinc-50 hover:border-zinc-300 transition-all duration-300 overflow-hidden">
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${f.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                 />
                 <div className="relative">
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-orange-400 group-hover:border-orange-500/20 transition-all duration-300 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:text-orange-500 group-hover:border-orange-200 transition-all duration-300 mb-6">
                     {f.icon}
                   </div>
                   <h3 className="font-display text-lg lg:text-xl font-semibold mb-3 tracking-tight">

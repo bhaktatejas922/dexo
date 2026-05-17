@@ -42,12 +42,12 @@ export function PaymentStep() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease }}
-        className="p-8 rounded-2xl border border-orange-500/20 bg-gradient-to-b from-orange-500/[0.04] to-transparent overflow-hidden relative"
+        className="p-8 rounded-2xl border border-orange-200 bg-gradient-to-b from-orange-50 to-transparent overflow-hidden relative"
       >
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
 
         <div className="text-center mb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-[11px] font-semibold tracking-wide uppercase mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-[11px] font-semibold tracking-wide uppercase mb-4">
             {isLooksmaxx ? "Looksmaxx" : "Healthmaxx"} membership
           </span>
 
@@ -82,24 +82,24 @@ export function PaymentStep() {
               >
                 <path d="M3 8l3.5 3.5L13 5" />
               </svg>
-              <span className="text-[14px] text-zinc-300">{item}</span>
+              <span className="text-[14px] text-zinc-600">{item}</span>
             </motion.div>
           ))}
         </div>
 
         <button
           onClick={handleCheckout}
-          className="w-full px-8 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)]"
+          className="w-full px-8 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.15)]"
         >
           Start membership
         </button>
 
-        <p className="text-center text-[11px] text-zinc-600 mt-4">
+        <p className="text-center text-[11px] text-zinc-400 mt-4">
           30-day satisfaction guarantee. No questions asked.
         </p>
       </motion.div>
 
-      <div className="mt-6 flex items-center justify-center gap-4 text-[11px] text-zinc-700">
+      <div className="mt-6 flex items-center justify-center gap-4 text-[11px] text-zinc-300">
         <span className="flex items-center gap-1">
           <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <rect x="1" y="4" width="10" height="7" rx="1" />

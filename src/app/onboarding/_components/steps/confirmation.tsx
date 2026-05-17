@@ -76,9 +76,9 @@ export function ConfirmationStep() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease }}
-          className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-8"
+          className="w-16 h-16 rounded-full bg-orange-100 border border-orange-200 flex items-center justify-center mx-auto mb-8"
         >
-          <svg className="w-7 h-7 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-7 h-7 text-orange-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12l5 5L20 7" />
           </svg>
         </motion.div>
@@ -108,13 +108,13 @@ export function ConfirmationStep() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 + i * 0.1, ease }}
-              className="flex gap-4 p-5 rounded-xl border border-white/[0.06] bg-white/[0.015]"
+              className="flex gap-4 p-5 rounded-xl border border-zinc-200 bg-zinc-50"
             >
-              <span className="shrink-0 w-6 h-6 rounded-full bg-orange-500/10 text-orange-400 text-[11px] font-bold flex items-center justify-center mt-0.5">
+              <span className="shrink-0 w-6 h-6 rounded-full bg-orange-100 text-orange-600 text-[11px] font-bold flex items-center justify-center mt-0.5">
                 {i + 1}
               </span>
               <div>
-                <p className="text-[14px] font-medium text-white">
+                <p className="text-[14px] font-medium text-zinc-900">
                   {step.label}
                 </p>
                 <p className="text-[12px] text-zinc-500 mt-0.5">
@@ -130,7 +130,7 @@ export function ConfirmationStep() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.9, ease }}
-          className="inline-block mt-10 px-10 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)]"
+          className="inline-block mt-10 px-10 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.15)]"
         >
           Go to dashboard
         </motion.a>

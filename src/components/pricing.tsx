@@ -28,11 +28,11 @@ export function Pricing() {
 
         <AnimateIn delay={0.15}>
           <div className="mx-auto max-w-lg">
-            <div className="relative p-10 lg:p-12 rounded-3xl border border-orange-500/20 bg-gradient-to-b from-orange-500/[0.04] to-transparent overflow-hidden">
+            <div className="relative p-10 lg:p-12 rounded-3xl border border-orange-200 bg-gradient-to-b from-orange-50 to-transparent overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
 
               <div className="text-center mb-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-[11px] font-semibold tracking-wide uppercase mb-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-[11px] font-semibold tracking-wide uppercase mb-6">
                   <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
                     <path d="M8 1v14M4.5 4h7a2.5 2.5 0 010 5H4.5" />
                   </svg>
@@ -64,19 +64,19 @@ export function Pricing() {
                     >
                       <path d="M4 9l3.5 3.5L14 6" />
                     </svg>
-                    <span className="text-[14px] text-zinc-300">{item}</span>
+                    <span className="text-[14px] text-zinc-600">{item}</span>
                   </div>
                 ))}
               </div>
 
               <a
                 href="/onboarding"
-                className="block w-full text-center px-8 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.25)]"
+                className="block w-full text-center px-8 py-4 rounded-full bg-orange-500 text-[15px] font-medium text-white hover:bg-orange-400 transition-all duration-200 hover:shadow-[0_0_40px_rgba(249,115,22,0.15)]"
               >
                 Become a member
               </a>
 
-              <p className="text-center text-[11px] text-zinc-600 mt-5">
+              <p className="text-center text-[11px] text-zinc-400 mt-5">
                 30-day satisfaction guarantee. No questions asked.
               </p>
             </div>

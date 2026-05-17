@@ -11,10 +11,10 @@ const months = [
 ];
 
 const inputClass =
-  "w-full px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[15px] placeholder:text-zinc-600 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all";
+  "w-full px-4 py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 text-[15px] placeholder:text-zinc-400 focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all";
 
 const selectClass =
-  "w-full px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all appearance-none cursor-pointer";
+  "w-full px-4 py-3.5 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 text-[14px] focus:outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/30 transition-all appearance-none cursor-pointer";
 
 export function BasicsStep() {
   const { state, dispatch } = useOnboarding();
@@ -94,7 +94,7 @@ export function BasicsStep() {
               className={inputClass}
             />
           </div>
-          <p className="text-[11px] text-zinc-700 mt-1.5">Used for age-based biomarker reference ranges.</p>
+          <p className="text-[11px] text-zinc-300 mt-1.5">Used for age-based biomarker reference ranges.</p>
         </div>
 
         <div>
@@ -108,15 +108,15 @@ export function BasicsStep() {
                 onClick={() => selectSex(s)}
                 className={`py-3.5 rounded-xl border text-[14px] font-medium transition-all duration-200 ${
                   d.sex === s
-                    ? "border-orange-500/40 bg-orange-500/[0.06] text-white"
-                    : "border-white/[0.06] bg-white/[0.015] text-zinc-400 hover:border-white/[0.12]"
+                    ? "border-orange-400 bg-orange-50 text-zinc-900"
+                    : "border-zinc-200 bg-zinc-50 text-zinc-500 hover:border-zinc-300"
                 }`}
               >
                 {s === "male" ? "Male" : "Female"}
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-zinc-700 mt-1.5">Hormones affect reference ranges and body composition targets.</p>
+          <p className="text-[11px] text-zinc-300 mt-1.5">Hormones affect reference ranges and body composition targets.</p>
         </div>
       </div>
     </StepWrapper>

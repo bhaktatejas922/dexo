@@ -35,16 +35,16 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-white/[0.06]">
+    <div className="border-b border-zinc-200">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-6 text-left group"
       >
-        <span className="font-display text-[15px] font-medium text-zinc-200 group-hover:text-white transition-colors pr-8">
+        <span className="font-display text-[15px] font-medium text-zinc-700 group-hover:text-zinc-900 transition-colors pr-8">
           {q}
         </span>
         <svg
-          className={`w-4 h-4 text-zinc-600 shrink-0 transition-transform duration-300 ${
+          className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-300 ${
             open ? "rotate-45" : ""
           }`}
           viewBox="0 0 16 16"
@@ -92,7 +92,7 @@ export function FAQ() {
         </AnimateIn>
 
         <AnimateIn delay={0.1}>
-          <div className="border-t border-white/[0.06]">
+          <div className="border-t border-zinc-200">
             {faqs.map((faq) => (
               <FAQItem key={faq.q} q={faq.q} a={faq.a} />
             ))}

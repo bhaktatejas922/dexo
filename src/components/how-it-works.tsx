@@ -68,7 +68,7 @@ export function HowItWorks() {
         </AnimateIn>
 
         <div className="relative">
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent -translate-y-1/2" />
+          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent -translate-y-1/2" />
 
           <StaggerGroup
             stagger={0.12}
@@ -76,17 +76,17 @@ export function HowItWorks() {
           >
             {steps.map((step) => (
               <StaggerItem key={step.number}>
-                <div className="relative h-full p-8 rounded-2xl border border-white/[0.06] bg-white/[0.015] hover:border-orange-500/20 hover:bg-orange-500/[0.02] transition-all duration-300 group">
+                <div className="relative h-full p-8 rounded-2xl border border-zinc-200 bg-zinc-50 hover:border-orange-300 hover:bg-orange-50/50 transition-all duration-300 group">
                   <div className="flex items-center justify-between mb-8">
-                    <span className="font-display text-[2.5rem] font-bold text-zinc-800/80 group-hover:text-orange-500/25 transition-colors duration-300">
+                    <span className="font-display text-[2.5rem] font-bold text-zinc-200 group-hover:text-orange-200 transition-colors duration-300">
                       {step.number}
                     </span>
-                    <div className="text-zinc-600 group-hover:text-orange-400 transition-colors duration-300">
+                    <div className="text-zinc-400 group-hover:text-orange-500 transition-colors duration-300">
                       {step.icon}
                     </div>
                   </div>
 
-                  <h3 className="font-display text-[17px] font-semibold mb-3 group-hover:text-orange-50 transition-colors">
+                  <h3 className="font-display text-[17px] font-semibold mb-3 group-hover:text-orange-900 transition-colors">
                     {step.title}
                   </h3>
                   <p className="text-[13px] text-zinc-500 leading-relaxed">

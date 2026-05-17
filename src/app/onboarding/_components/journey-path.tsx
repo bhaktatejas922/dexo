@@ -44,7 +44,7 @@ export function JourneyPath() {
                 animate={{
                   backgroundColor: completed || current
                     ? "rgba(249,115,22,0.3)"
-                    : "rgba(255,255,255,0.04)",
+                    : "rgba(0,0,0,0.08)",
                 }}
                 transition={{ duration: 0.4, ease }}
               />
@@ -58,7 +58,7 @@ export function JourneyPath() {
                   height: current ? 10 : 6,
                   backgroundColor: completed || current
                     ? "#f97316"
-                    : "rgba(255,255,255,0.08)",
+                    : "rgba(0,0,0,0.08)",
                   boxShadow: current
                     ? "0 0 16px rgba(249,115,22,0.4)"
                     : "none",
@@ -79,10 +79,10 @@ export function JourneyPath() {
                 className="absolute left-5 whitespace-nowrap text-[10px] font-medium"
                 animate={{
                   color: current
-                    ? "rgba(249,115,22,0.9)"
+                    ? "rgba(249,115,22,1)"
                     : completed
-                      ? "rgba(249,115,22,0.4)"
-                      : "rgba(255,255,255,0.12)",
+                      ? "rgba(249,115,22,0.5)"
+                      : "rgba(0,0,0,0.2)",
                 }}
                 transition={{ duration: 0.3 }}
               >

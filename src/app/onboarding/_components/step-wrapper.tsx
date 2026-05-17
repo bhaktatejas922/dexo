@@ -16,6 +16,52 @@ interface StepWrapperProps {
   hideContinue?: boolean;
 }
 
+function PathBackground() {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      viewBox="0 0 800 1200"
+      preserveAspectRatio="xMidYMax slice"
+    >
+      <defs>
+        <linearGradient id="trailFade" x1="0.5" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stopColor="white" stopOpacity="0.025" />
+          <stop offset="50%" stopColor="white" stopOpacity="0.015" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* Converging path edges — subtle perspective road */}
+      <path
+        d="M360,0 Q385,400 400,1200"
+        stroke="url(#trailFade)"
+        strokeWidth="1"
+        fill="none"
+      />
+      <path
+        d="M440,0 Q415,400 400,1200"
+        stroke="url(#trailFade)"
+        strokeWidth="1"
+        fill="none"
+      />
+      {/* Center dashes */}
+      <path
+        d="M400,0 L400,1200"
+        stroke="rgba(249,115,22,0.03)"
+        strokeWidth="0.5"
+        fill="none"
+        strokeDasharray="6 28"
+      />
+      {/* Faint horizon glow */}
+      <circle
+        cx="400"
+        cy="0"
+        r="200"
+        fill="rgba(249,115,22,0.015)"
+      />
+    </svg>
+  );
+}
+
 export function StepWrapper({
   children,
   title,
@@ -49,8 +95,10 @@ export function StepWrapper({
     : null;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-56px)] px-6 py-16">
-      <div className="w-full max-w-md text-center">
+    <div className="relative flex flex-col items-center justify-center min-h-[calc(100vh-56px)] px-6 py-16 overflow-hidden">
+      <PathBackground />
+
+      <div className="relative z-10 w-full max-w-md text-center">
         <h1 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-bold tracking-[-0.02em] leading-tight mb-2">
           {title}
         </h1>
@@ -87,7 +135,11 @@ export function StepWrapper({
 }
 
 export function goToStep(
-  dispatch: (action: { type: "SET_STEP"; step: StepId; direction: 1 | -1 }) => void,
+  dispatch: (action: {
+    type: "SET_STEP";
+    step: StepId;
+    direction: 1 | -1;
+  }) => void,
   step: StepId,
   direction: 1 | -1 = 1
 ) {

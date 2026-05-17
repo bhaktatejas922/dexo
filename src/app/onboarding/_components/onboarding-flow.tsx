@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useOnboarding } from "./onboarding-context";
-import { ProgressBar } from "./progress-bar";
+import { JourneyPath } from "./journey-path";
 
 import { ForkStep } from "./steps/fork";
 import { NameStep } from "./steps/name";
@@ -56,7 +56,7 @@ export function OnboardingFlow() {
 
   return (
     <>
-      <ProgressBar />
+      <JourneyPath />
       <AnimatePresence mode="wait" custom={state.direction}>
         <motion.div
           key={state.step}

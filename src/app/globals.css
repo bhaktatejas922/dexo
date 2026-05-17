@@ -3,7 +3,7 @@
 @theme inline {
   --color-background: #08080a;
   --color-foreground: #fafafa;
-  --font-display: var(--font-sora);
+  --font-display: var(--font-geist-pixel-line);
   --font-body: var(--font-dm-sans);
 }
 

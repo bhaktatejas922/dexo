@@ -1,23 +1,11 @@
 import type { OnboardingPath } from "./types";
 
-const SHARED_STEPS = [
-  "name",
-  "email",
-  "dob",
-  "sex",
-  "measurements",
-  "activity",
-] as const;
+const SHARED_STEPS = ["basics", "body"] as const;
 
-const HEALTHMAXX_STEPS = [
-  "health-goals",
-  "health-context",
-  "health-preview",
-] as const;
+const HEALTHMAXX_STEPS = ["health-goals", "health-preview"] as const;
 
 const LOOKSMAXX_STEPS = [
-  "aesthetic-goals",
-  "golden-ratio",
+  "looksmaxx-goals",
   "dexa-input",
   "projection",
 ] as const;

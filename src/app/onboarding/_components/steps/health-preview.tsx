@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { useOnboarding } from "../onboarding-context";
 import { StepWrapper } from "../step-wrapper";
@@ -33,7 +34,10 @@ export function HealthPreviewStep() {
       title={`Here's what you get, ${state.data.firstName || "friend"}`}
       continueLabel="Continue to payment"
     >
-      <div className="space-y-3">
+      <div className="space-y-5">
+        <div className="flex justify-center mb-2">
+          <Image src="/svg/health-dashboard.svg" alt="Health dashboard" width={120} height={120} className="opacity-50" unoptimized />
+        </div>
         {features.map((f, i) => (
           <motion.div
             key={f.label}

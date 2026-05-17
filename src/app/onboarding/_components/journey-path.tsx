@@ -8,17 +8,11 @@ import type { StepId } from "@/lib/step-config";
 const ease = [0.21, 0.47, 0.32, 0.98] as [number, number, number, number];
 
 const STEP_LABELS: Partial<Record<StepId, string>> = {
-  name: "Name",
-  email: "Email",
-  dob: "Birthday",
-  sex: "Sex",
-  measurements: "Body",
-  activity: "Activity",
+  basics: "About you",
+  body: "Body",
   "health-goals": "Goals",
-  "health-context": "History",
   "health-preview": "Preview",
-  "aesthetic-goals": "Goals",
-  "golden-ratio": "Method",
+  "looksmaxx-goals": "Goals",
   "dexa-input": "DEXA",
   projection: "Roadmap",
   payment: "Payment",
@@ -40,74 +34,60 @@ export function JourneyPath() {
       {allSteps.map((step, i) => {
         const completed = i < currentIndex;
         const current = i === currentIndex;
-        const future = i > currentIndex;
         const label = STEP_LABELS[step] || step;
 
         return (
-          <div key={step} className="flex items-center">
-            <div className="flex flex-col items-center">
-              {/* Connector line above (except first) */}
-              {i > 0 && (
+          <div key={step} className="flex flex-col items-center">
+            {i > 0 && (
+              <motion.div
+                className="w-px h-6"
+                animate={{
+                  backgroundColor: completed || current
+                    ? "rgba(249,115,22,0.3)"
+                    : "rgba(255,255,255,0.04)",
+                }}
+                transition={{ duration: 0.4, ease }}
+              />
+            )}
+
+            <div className="relative flex items-center">
+              <motion.div
+                className="rounded-full"
+                animate={{
+                  width: current ? 10 : 6,
+                  height: current ? 10 : 6,
+                  backgroundColor: completed || current
+                    ? "#f97316"
+                    : "rgba(255,255,255,0.08)",
+                  boxShadow: current
+                    ? "0 0 16px rgba(249,115,22,0.4)"
+                    : "none",
+                }}
+                transition={{ duration: 0.4, ease }}
+              />
+
+              {current && (
                 <motion.div
-                  className="w-px h-5"
-                  initial={{ backgroundColor: "rgba(255,255,255,0.04)" }}
-                  animate={{
-                    backgroundColor: completed || current
-                      ? "rgba(249,115,22,0.3)"
-                      : "rgba(255,255,255,0.04)",
-                  }}
-                  transition={{ duration: 0.4, ease }}
+                  className="absolute rounded-full border border-orange-500/30"
+                  animate={{ scale: [1, 2.5], opacity: [0.6, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+                  style={{ width: 10, height: 10 }}
                 />
               )}
 
-              {/* Node */}
-              <div className="relative flex items-center">
-                <motion.div
-                  className="rounded-full"
-                  animate={{
-                    width: current ? 10 : 6,
-                    height: current ? 10 : 6,
-                    backgroundColor: completed
-                      ? "#f97316"
-                      : current
-                        ? "#f97316"
-                        : "rgba(255,255,255,0.08)",
-                    boxShadow: current
-                      ? "0 0 16px rgba(249,115,22,0.4)"
-                      : "none",
-                  }}
-                  transition={{ duration: 0.4, ease }}
-                />
-
-                {/* Pulse ring on current */}
-                {current && (
-                  <motion.div
-                    className="absolute inset-0 rounded-full border border-orange-500/30"
-                    animate={{ scale: [1, 2.5], opacity: [0.6, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                    style={{ width: 10, height: 10 }}
-                  />
-                )}
-
-                {/* Label */}
-                <motion.span
-                  className="absolute left-5 whitespace-nowrap text-[10px] font-medium"
-                  animate={{
-                    color: current
-                      ? "rgba(249,115,22,0.9)"
-                      : completed
-                        ? "rgba(249,115,22,0.4)"
-                        : "rgba(255,255,255,0.12)",
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {label}
-                </motion.span>
-              </div>
+              <motion.span
+                className="absolute left-5 whitespace-nowrap text-[10px] font-medium"
+                animate={{
+                  color: current
+                    ? "rgba(249,115,22,0.9)"
+                    : completed
+                      ? "rgba(249,115,22,0.4)"
+                      : "rgba(255,255,255,0.12)",
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                {label}
+              </motion.span>
             </div>
           </div>
         );

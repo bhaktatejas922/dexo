@@ -5,17 +5,11 @@ import { useOnboarding } from "./onboarding-context";
 import { JourneyPath } from "./journey-path";
 
 import { ForkStep } from "./steps/fork";
-import { NameStep } from "./steps/name";
-import { EmailStep } from "./steps/email";
-import { DobStep } from "./steps/dob";
-import { SexStep } from "./steps/sex";
-import { MeasurementsStep } from "./steps/measurements";
-import { ActivityStep } from "./steps/activity";
+import { BasicsStep } from "./steps/basics";
+import { BodyStep } from "./steps/body";
 import { HealthGoalsStep } from "./steps/health-goals";
-import { HealthContextStep } from "./steps/health-context";
 import { HealthPreviewStep } from "./steps/health-preview";
-import { AestheticGoalsStep } from "./steps/aesthetic-goals";
-import { GoldenRatioStep } from "./steps/golden-ratio";
+import { LooksmaxxGoalsStep } from "./steps/looksmaxx-goals";
 import { DexaInputStep } from "./steps/dexa-input";
 import { ProjectionStep } from "./steps/projection";
 import { PaymentStep } from "./steps/payment";
@@ -23,17 +17,11 @@ import { ConfirmationStep } from "./steps/confirmation";
 
 const STEP_MAP: Record<string, React.ComponentType> = {
   fork: ForkStep,
-  name: NameStep,
-  email: EmailStep,
-  dob: DobStep,
-  sex: SexStep,
-  measurements: MeasurementsStep,
-  activity: ActivityStep,
+  basics: BasicsStep,
+  body: BodyStep,
   "health-goals": HealthGoalsStep,
-  "health-context": HealthContextStep,
   "health-preview": HealthPreviewStep,
-  "aesthetic-goals": AestheticGoalsStep,
-  "golden-ratio": GoldenRatioStep,
+  "looksmaxx-goals": LooksmaxxGoalsStep,
   "dexa-input": DexaInputStep,
   projection: ProjectionStep,
   payment: PaymentStep,

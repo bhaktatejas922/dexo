@@ -98,7 +98,7 @@ export function StepWrapper({
     <div className="relative flex flex-col items-center justify-center min-h-[calc(100vh-56px)] px-6 py-16 overflow-hidden">
       <PathBackground />
 
-      <div className="relative z-10 w-full max-w-md text-center">
+      <div className="relative z-10 w-full max-w-lg text-center">
         <h1 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-bold tracking-[-0.02em] leading-tight mb-2">
           {title}
         </h1>
